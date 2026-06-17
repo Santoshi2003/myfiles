@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Santoshi Patil — Strategy & Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:#000000; --white:#FFFFFF; --violet:#5B21D4; --violet2:#7C3AED;
+  --g9:#0A0A0A; --g8:#141414; --g7:#1C1C1C;
+  --g3:#888; --g2:#AAAAAA; --g1:#DDDDDD;
+  --off:#F5F5F5; --bd:rgba(255,255,255,0.1); --bdl:rgba(0,0,0,0.08);
+  --red:#EF4444; --amber:#F59E0B;
+}
+html { scroll-behavior:smooth; }
+body { font-family:'Inter',system-ui,sans-serif; background:var(--black); color:var(--white); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:999; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:56px; background:rgba(0,0,0,0.88); backdrop-filter:blur(20px); border-bottom:1px solid var(--bd); }
+.nav-name { font-size:.88rem; font-weight:700; color:var(--white); text-decoration:none; letter-spacing:-.01em; }
+.nav-links { display:flex; gap:28px; align-items:center; }
+.nav-links a { font-size:.78rem; font-weight:500; color:var(--g2); text-decoration:none; transition:color .15s; }
+.nav-links a:hover { color:var(--white); }
+.nav-cta { background:var(--white); color:var(--black)!important; padding:7px 18px; border-radius:999px; font-weight:700!important; }
+.nav-cta:hover { opacity:.85; }
+
+/* HERO — tighter, not full-bleed */
+.hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding:100px 40px 60px; background:var(--black); position:relative; overflow:hidden; }
+.glow1 { position:absolute; top:-200px; right:-200px; width:700px; height:700px; background:radial-gradient(circle,rgba(91,33,212,.28) 0%,transparent 65%); pointer-events:none; }
+.glow2 { position:absolute; bottom:-100px; left:-100px; width:400px; height:400px; background:radial-gradient(circle,rgba(91,33,212,.10) 0%,transparent 65%); pointer-events:none; }
+.hero-inner { max-width:1100px; margin:0 auto; width:100%; position:relative; z-index:1; }
+.badge { display:inline-flex; align-items:center; gap:8px; font-size:.74rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--white); border:1px solid var(--bd); border-radius:999px; padding:6px 16px; margin-bottom:32px; background:rgba(255,255,255,.05); }
+.dot { width:6px; height:6px; border-radius:50%; background:#4ADE80; box-shadow:0 0 8px #4ADE80; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.35} }
+.h1 { font-size:clamp(3rem,8vw,7rem); font-weight:800; line-height:.95; letter-spacing:-.04em; color:var(--white); margin-bottom:28px; }
+.h1 .v { color:#8B5CF6; }
+.h1 .o { -webkit-text-stroke:2px rgba(255,255,255,.3); color:transparent; }
+.sub { font-size:1rem; font-weight:400; color:var(--g2); line-height:1.7; max-width:540px; margin-bottom:36px; }
+.sub strong { color:var(--white); font-weight:600; }
+.actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:56px; }
+.pw { display:inline-flex; align-items:center; gap:8px; background:var(--white); color:var(--black); font-weight:700; font-size:.88rem; padding:13px 26px; border-radius:999px; text-decoration:none; transition:opacity .15s,transform .15s; }
+.pw:hover { opacity:.85; transform:translateY(-1px); }
+.pg-btn { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--white); font-weight:600; font-size:.88rem; padding:13px 26px; border-radius:999px; text-decoration:none; border:1px solid rgba(255,255,255,.25); transition:border-color .15s,transform .15s; }
+.pg-btn:hover { border-color:rgba(255,255,255,.7); transform:translateY(-1px); }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--bd); padding-top:32px; }
+.st { padding:0 0 0 28px; border-left:1px solid var(--bd); }
+.st:first-child { padding-left:0; border-left:none; }
+.stnum { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:800; letter-spacing:-.04em; line-height:1; margin-bottom:5px; }
+.stnum span { color:#8B5CF6; }
+.stlbl { font-size:.73rem; color:var(--g3); line-height:1.4; }
+
+/* SECTIONS */
+.sw { background:var(--white); color:var(--black); padding:64px 40px; }
+.sb { background:var(--black); color:var(--white); padding:64px 40px; }
+.inn { max-width:1100px; margin:0 auto; width:100%; }
+.lbl { font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--g3); margin-bottom:12px; }
+.lblw { color:var(--g2); }
+.sh { font-size:clamp(1.9rem,4.5vw,3.4rem); font-weight:800; letter-spacing:-.035em; line-height:1.0; margin-bottom:40px; color:var(--black); }
+.shw { color:var(--white); }
+
+/* EXPERIENCE */
+.el { display:flex; flex-direction:column; }
+.ei { display:grid; grid-template-columns:180px 1fr; gap:40px; padding:32px 0; border-bottom:1px solid var(--bdl); }
+.ei:last-child { border-bottom:none; }
+.eperiod { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#999; margin-bottom:5px; }
+.eco { font-size:.9rem; font-weight:800; color:var(--black); margin-bottom:2px; }
+.ecosub { font-size:.72rem; color:#aaa; }
+.erole { font-size:1.1rem; font-weight:800; letter-spacing:-.02em; color:var(--black); margin-bottom:4px; }
+.eteam { font-size:.78rem; color:#777; margin-bottom:14px; }
+.ebul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.ebul li { font-size:.86rem; color:#444; line-height:1.6; padding-left:18px; position:relative; }
+.ebul li::before { content:'→'; position:absolute; left:0; color:#7C3AED; font-weight:700; font-size:.78rem; }
+.ebul li strong { color:var(--black); font-weight:700; }
+
+/* PROJECTS GRID */
+.pg2 { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.pc { background:var(--g8); padding:30px 26px; position:relative; overflow:hidden; transition:background .2s; }
+.pc:hover { background:var(--g7); }
+.pc.feat { grid-column:span 2; background:var(--violet); }
+.pc.feat:hover { background:var(--violet2); }
+.pnum { font-size:.65rem; font-weight:700; color:rgba(255,255,255,.3); letter-spacing:.1em; margin-bottom:36px; }
+.pc.feat .pnum { color:rgba(255,255,255,.5); }
+.pname { font-size:1.2rem; font-weight:800; letter-spacing:-.025em; line-height:1.15; color:var(--white); margin-bottom:9px; }
+.pdesc { font-size:.81rem; color:rgba(255,255,255,.55); line-height:1.6; margin-bottom:18px; }
+.pc.feat .pdesc { color:rgba(255,255,255,.75); }
+.ptags { display:flex; flex-wrap:wrap; gap:5px; }
+.ptag { font-size:.65rem; font-weight:600; color:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.14); border-radius:4px; padding:3px 7px; letter-spacing:.03em; }
+.pc.feat .ptag { color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.28); }
+
+/* AWARDS + SKILLS combined */
+.ag { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-bottom:40px; }
+.ac { padding:26px 24px; background:var(--off); position:relative; }
+.ac::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--violet2); }
+.arank { font-size:1.8rem; font-weight:800; letter-spacing:-.05em; color:var(--violet2); margin-bottom:8px; line-height:1; }
+.aev { font-size:.88rem; font-weight:700; color:var(--black); margin-bottom:4px; }
+.adet { font-size:.76rem; color:#666; line-height:1.5; }
+
+/* skills strip inside awards section */
+.skills-strip { display:flex; flex-wrap:wrap; gap:2px; }
+.sband { display:flex; align-items:center; padding:14px 22px; background:var(--off); gap:24px; flex:1 1 auto; min-width:220px; }
+.sblbl { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#999; width:90px; flex-shrink:0; }
+.schips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-size:.74rem; font-weight:500; color:#333; background:rgba(0,0,0,.06); border-radius:5px; padding:4px 10px; }
+
+/* WHY REVOLUT */
+.wg { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+.wl p { font-size:.93rem; color:#444; line-height:1.8; margin-bottom:16px; }
+.wl p strong { color:var(--black); font-weight:700; }
+.wr { display:flex; flex-direction:column; gap:3px; }
+.wc { padding:16px 20px; background:var(--off); border-radius:2px; }
+.wclbl { font-size:.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--violet2); margin-bottom:4px; }
+.wcv { font-size:.85rem; color:var(--black); font-weight:500; line-height:1.4; }
+
+/* SMALL PITCH */
+.small-pitch { margin-top:20px; border-left:3px solid var(--violet2); background:rgba(91,33,212,.04); border-radius:0 8px 8px 0; padding:18px 20px; }
+.small-pitch-label { font-size:.63rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--violet2); margin-bottom:9px; }
+.small-pitch p { font-size:.83rem!important; color:#555!important; line-height:1.7!important; margin-bottom:0!important; }
+
+/* DEMO BUTTON */
+.demo-btn { display:inline-flex; align-items:center; gap:9px; margin-top:14px; background:linear-gradient(135deg,var(--violet) 0%,var(--violet2) 100%); color:#fff; font-size:.8rem; font-weight:700; padding:10px 20px; border-radius:999px; border:none; cursor:pointer; letter-spacing:.01em; box-shadow:0 4px 20px rgba(91,33,212,.45); transition:transform .15s,box-shadow .15s; position:relative; overflow:hidden; }
+.demo-btn::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); opacity:0; transition:opacity .15s; }
+.demo-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(91,33,212,.6); }
+.demo-btn:hover::before { opacity:1; }
+.demo-btn-dot { width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 0 0 rgba(255,255,255,.4); animation:btnpulse 1.8s infinite; }
+@keyframes btnpulse { 0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)} 70%{box-shadow:0 0 0 6px rgba(255,255,255,0)} 100%{box-shadow:0 0 0 0 rgba(255,255,255,0)} }
+
+/* MODAL */
+.modal-overlay { position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,.85); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s; padding:20px; }
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal-box { background:var(--g9); border:1px solid rgba(255,255,255,.1); border-radius:20px; max-width:860px; width:100%; max-height:90vh; overflow-y:auto; padding:36px 32px; position:relative; transform:translateY(20px); transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+.modal-overlay.open .modal-box { transform:translateY(0); }
+.modal-close { position:absolute; top:14px; right:14px; width:30px; height:30px; background:rgba(255,255,255,.08); border:none; border-radius:50%; color:var(--g2); font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s; }
+.modal-close:hover { background:rgba(255,255,255,.18); }
+.modal-lbl { font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--g2); margin-bottom:10px; }
+.modal-title { font-size:clamp(1.4rem,3vw,2.2rem); font-weight:800; letter-spacing:-.03em; color:var(--white); margin-bottom:12px; line-height:1.1; }
+.modal-intro { font-size:.85rem; color:var(--g2); line-height:1.7; max-width:600px; margin-bottom:30px; }
+.modal-intro strong { color:var(--white); }
+
+.toggle-wrap { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:30px; }
+.toggle-label { font-size:.8rem; font-weight:700; color:var(--g3); transition:color .25s; cursor:pointer; user-select:none; }
+.toggle-label.active { color:var(--white); }
+.toggle-switch { width:52px; height:28px; border-radius:999px; background:var(--g7); border:1px solid rgba(255,255,255,.15); position:relative; cursor:pointer; flex-shrink:0; transition:background .25s; }
+.toggle-switch.on { background:var(--violet2); }
+.toggle-knob { width:22px; height:22px; border-radius:50%; background:var(--white); position:absolute; top:2px; left:2px; transition:transform .3s cubic-bezier(.34,1.56,.64,1); box-shadow:0 2px 6px rgba(0,0,0,.3); }
+.toggle-switch.on .toggle-knob { transform:translateX(24px); }
+
+.phone-stage { display:flex; justify-content:center; }
+.phone { width:280px; background:#0d0d0d; border-radius:34px; border:1px solid rgba(255,255,255,.12); padding:11px; box-shadow:0 32px 64px -16px rgba(91,33,212,.25); }
+.phone-screen { background:#000; border-radius:22px; overflow:hidden; min-height:450px; }
+.status-bar { display:flex; justify-content:space-between; padding:13px 16px 5px; font-size:.68rem; color:var(--g3); font-weight:600; }
+.app-header { display:flex; align-items:center; justify-content:space-between; padding:7px 16px 14px; border-bottom:1px solid rgba(255,255,255,.06); }
+.app-title-ph { font-size:.9rem; font-weight:800; color:var(--white); }
+.app-dot { width:7px; height:7px; border-radius:50%; }
+.screen-content { padding:20px 14px; transition:opacity .3s; }
+.screen-content.fade { opacity:0; }
+.freeze-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:1.2rem; }
+.freeze-title { font-size:1.05rem; font-weight:800; color:var(--white); margin-bottom:7px; line-height:1.3; }
+.freeze-body { font-size:.78rem; color:var(--g2); line-height:1.6; margin-bottom:16px; }
+.status-pill { display:inline-flex; align-items:center; gap:5px; font-size:.63rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 9px; border-radius:999px; margin-bottom:14px; }
+.reason-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:11px; padding:11px 13px; margin-bottom:8px; }
+.reason-row { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:3px; }
+.reason-label { font-size:.63rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--g3); }
+.reason-val { font-size:.74rem; font-weight:600; color:var(--white); }
+.reason-detail { font-size:.72rem; color:var(--g2); line-height:1.5; }
+.action-btn-ph { display:block; width:100%; text-align:center; background:var(--white); color:var(--black); font-weight:700; font-size:.78rem; padding:11px; border-radius:11px; margin-top:10px; }
+.action-btn-ph.ghost { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,.18); margin-top:6px; }
+
+.caption-wrap { text-align:center; margin-top:20px; margin-bottom:28px; }
+.caption-tag { display:inline-block; font-size:.63rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 11px; border-radius:999px; margin-bottom:7px; }
+.caption-text { font-size:.8rem; color:var(--g2); max-width:440px; margin:0 auto; line-height:1.6; }
+
+.annotations { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.ann { background:var(--g8); padding:20px 18px; }
+.ann-num { font-size:.63rem; font-weight:700; color:var(--violet2); letter-spacing:.08em; margin-bottom:7px; }
+.ann-title { font-size:.84rem; font-weight:800; color:var(--white); margin-bottom:6px; }
+.ann-body { font-size:.74rem; color:var(--g2); line-height:1.55; }
+.modal-disclaimer { font-size:.68rem; color:#444; text-align:center; margin-top:20px; max-width:520px; margin-left:auto; margin-right:auto; line-height:1.6; }
+
+/* CTA */
+.cta { background:var(--black); padding:72px 40px; text-align:center; border-top:1px solid var(--bd); }
+.ctah { font-size:clamp(2.2rem,5.5vw,5rem); font-weight:800; letter-spacing:-.04em; line-height:.95; color:var(--white); margin-bottom:24px; }
+.ctah .dim { color:rgba(255,255,255,.2); }
+.ctap { font-size:.92rem; color:var(--g2); margin-bottom:36px; }
+.ctaa { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+footer { background:var(--g9); border-top:1px solid var(--bd); padding:20px 40px; display:flex; align-items:center; justify-content:space-between; }
+.fn { font-size:.78rem; font-weight:700; color:#444; }
+.fnote { font-size:.7rem; color:#333; }
+
+@media(max-width:820px){
+  nav{padding:0 20px;}
+  .nav-links a:not(.nav-cta){display:none;}
+  .hero,.sw,.sb,.cta{padding-left:20px;padding-right:20px;}
+  .stats{grid-template-columns:1fr 1fr;border-top:none;gap:16px;padding-top:0;}
+  .st{border-left:none;padding-left:0;border-top:1px solid var(--bd);padding-top:14px;}
+  .ei{grid-template-columns:1fr;gap:6px;}
+  .pg2{grid-template-columns:1fr;}
+  .pc.feat{grid-column:span 1;}
+  .wg{grid-template-columns:1fr;gap:32px;}
+  .ag{grid-template-columns:1fr;}
+  .annotations{grid-template-columns:1fr;}
+  .modal-box{padding:24px 18px;}
+  .phone{width:240px;}
+  footer{flex-direction:column;gap:5px;text-align:center;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;}}
+.r{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.r.in{opacity:1;transform:none;}
+.r.d1{transition-delay:.1s;}.r.d2{transition-delay:.2s;}.r.d3{transition-delay:.3s;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#">Santoshi Patil</a>
+  <div class="nav-links">
+    <a href="#exp">Experience</a>
+    <a href="#proj">Projects</a>
+    <a href="#awards">Awards</a>
+    <a href="#why">Why Revolut</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow1"></div><div class="glow2"></div>
+  <div class="hero-inner">
+    <div class="badge r"><span class="dot"></span>Open · Strategy &amp; Operations</div>
+    <h1 class="h1 r d1">Wired for<br><span class="v">operations.</span><br><span class="o">Built on</span><br>scale.</h1>
+    <p class="sub r d2"><strong>Santoshi Patil.</strong> 1.5 years at Verizon turning operational complexity into working systems — pricing logic, defect resolution, and process tooling across three sales channels. Now looking to bring that thinking to Revolut.</p>
+    <div class="actions r d3">
+      <a href="#exp" class="pw">See my work ↓</a>
+      <a href="mailto:santoshignits@gmail.com" class="pg-btn">Get in touch</a>
+    </div>
+    <div class="stats r">
+      <div class="st">
+        <div class="stnum">3</div>
+        <div class="stlbl">Sales channels — owned pricing integrity across all three simultaneously</div>
+      </div>
+      <div class="st">
+        <div class="stnum">2</div>
+        <div class="stlbl">Operational tools shipped &amp; adopted team-wide</div>
+      </div>
+      <div class="st">
+        <div class="stnum">3<span>×</span></div>
+        <div class="stlbl">National hackathon finalist — IIM · ISB · Myntra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sw" id="exp">
+  <div class="inn">
+    <p class="lbl r">Experience</p>
+    <h2 class="sh r">What I've shipped.</h2>
+    <div class="el">
+      <div class="ei r">
+        <div>
+          <div class="eperiod">Jul 2025 – Present</div>
+          <div class="eco">Verizon</div>
+          <div class="ecosub">Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="erole">Software Engineer — Promotions &amp; Offers</div>
+          <div class="eteam">Plan pricing · DPP logic · Bundle engineering · Retail, Digital &amp; Indirect</div>
+          <ul class="ebul">
+            <li><strong>Launched the Simplicity Plan (Phoenix) —</strong> core engineer on Verizon's new flat-rate plan. Owned Device Payment Plan logic, device value tiers, and upgrade eligibility end-to-end; shipped across three channels.</li>
+            <li><strong>Fixed a silent ops failure in VHI Lite Extra + Verizon One —</strong> identified eligibility validation gaps in a converged mobile + home internet offer; implemented price grooming fixes before they hit customers at scale.</li>
+            <li><strong>Built the MR Deployment Tracker —</strong> spotted a manual, opaque release process; independently built a visibility tool adopted team-wide. People could finally see <em>why</em> a deployment was blocked, not just <em>that</em> it was.</li>
+            <li><strong>Root-caused production pricing defects —</strong> Kibana log analysis → structured findings → cross-team fixes. Turned recurring incidents into documented, preventable patterns.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ei r">
+        <div>
+          <div class="eperiod">Jan 2025 – Jul 2025</div>
+          <div class="eco">Verizon</div>
+          <div class="ecosub">Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="erole">Software Engineer Intern</div>
+          <div class="eteam">Order processing · Log analysis · Defect resolution</div>
+          <ul class="ebul">
+            <li><strong>Built the Kibana Log Intelligence Tool —</strong> surfaced recurring error patterns from high-volume production logs; reduced triage time for ops and engineering during peak periods.</li>
+            <li><strong>Structured defect post-mortems —</strong> analysed order processing microservices; findings fed directly into process improvement discussions with senior engineers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sb" id="proj">
+  <div class="inn">
+    <p class="lbl lblw r">Projects</p>
+    <h2 class="sh shw r">Things I built.</h2>
+    <div class="pg2">
+      <div class="pc feat r">
+        <div class="pnum">01 — FEATURED</div>
+        <div class="pname">Simplicity Plan<br>(Phoenix Launch)</div>
+        <div class="pdesc">Took Verizon's flagship flat-rate plan from dev to production. Owned DPP logic, device value tiers, and upgrade eligibility — shipped live across three channels.</div>
+        <div class="ptags"><span class="ptag">Java</span><span class="ptag">Pricing Logic</span><span class="ptag">DPP</span><span class="ptag">3 Channels</span><span class="ptag">Production</span></div>
+      </div>
+      <div class="pc r d1">
+        <div class="pnum">02</div>
+        <div class="pname">MR Deployment Tracker</div>
+        <div class="pdesc">Manual release process → real-time ops visibility. Spotted the gap, built the tool, got it adopted. An unglamorous fix that actually mattered.</div>
+        <div class="ptags"><span class="ptag">Process Design</span><span class="ptag">Ops Tooling</span><span class="ptag">JavaScript</span></div>
+      </div>
+      <div class="pc r">
+        <div class="pnum">03</div>
+        <div class="pname">VHI Bundle Fix</div>
+        <div class="pdesc">Found the eligibility gap in a converged mobile + home internet offer before it caused customer-facing pricing errors. Diagnosed, fixed, documented.</div>
+        <div class="ptags"><span class="ptag">Bundle Pricing</span><span class="ptag">Eligibility Logic</span><span class="ptag">Java</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS + SKILLS -->
+<section class="sw" id="awards">
+  <div class="inn">
+    <p class="lbl r">Recognition</p>
+    <h2 class="sh r">Proven on the<br>competitive stage.</h2>
+    <div class="ag">
+      <div class="ac r">
+        <div class="arank">3rd</div>
+        <div class="aev">IIM Bangalore Eximius Ideathon</div>
+        <div class="adet">Life Health Record — unified digital health data platform. Presented at IIM Bangalore &amp; NSRCEL's flagship entrepreneurship summit.</div>
+      </div>
+      <div class="ac r d1">
+        <div class="arank">Finalist</div>
+        <div class="aev">ISB Hack4Change</div>
+        <div class="adet">Farm Connect — fintech marketplace for small-scale farmers. Indian School of Business social impact hackathon.</div>
+      </div>
+      <div class="ac r d2">
+        <div class="arank">Pre-fin.</div>
+        <div class="aev">Myntra Hacker Ramp WeForShe</div>
+        <div class="adet">Selected as pre-finalist at Myntra's national women-in-tech hackathon from applicants across India.</div>
+      </div>
+    </div>
+
+    <div class="skills-strip r" style="margin-top:2px;">
+      <div class="sband"><div class="sblbl">Languages</div><div class="schips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">JavaScript</span></div></div>
+      <div class="sband"><div class="sblbl">Data &amp; Ops</div><div class="schips"><span class="chip">Kibana / ELK</span><span class="chip">Root-cause Analysis</span><span class="chip">Log Intelligence</span></div></div>
+      <div class="sband"><div class="sblbl">Strategy</div><div class="schips"><span class="chip">Process Optimisation</span><span class="chip">Problem Structuring</span><span class="chip">Stakeholder Comms</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY REVOLUT -->
+<section class="sb" id="why">
+  <div class="inn">
+    <p class="lbl lblw r">Fit</p>
+    <h2 class="sh shw r">Why I'm built<br>for this role.</h2>
+    <div class="wg">
+      <div class="wl r">
+        <p>Revolut's Strategy &amp; Operations role asks for someone who can <strong>spot operational gaps, structure a response, and move fast enough to matter.</strong> That's the shape of every problem I've worked on at Verizon — not just building the system, but owning what breaks when it runs at scale.</p>
+        <p>The industry shifts from telco to fintech. The skill doesn't: <strong>take a messy operational reality, apply structured thinking and data, and ship something that holds up in production.</strong> I'm also planning an MBA — this role is exactly the high-stakes, cross-functional experience that makes that path genuinely differentiated.</p>
+
+        <div class="small-pitch r">
+          <div class="small-pitch-label">A small thought, offered humbly</div>
+          <p>I don't know Revolut's internal systems, so I'll only say this much — the most repeated complaint I found in public reviews is account freezes with no stated reason. At Verizon, I fixed a smaller version of that same problem: a manual process with zero visibility, replaced with a tool that showed people what was happening and why. I'd love to learn how Revolut thinks through that trade-off.</p>
+          <button class="demo-btn" id="openDemo">
+            <span class="demo-btn-dot"></span>
+            See what I mean
+            <span style="font-size:.85em;opacity:.75;">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="wr r d1">
+        <div class="wc"><div class="wclbl">JD Requirement</div><div class="wcv">Analyse complex operational challenges → action</div></div>
+        <div class="wc"><div class="wclbl">My Evidence</div><div class="wcv">Kibana log analysis → structured root-cause findings → production pricing fixes, documented cross-team</div></div>
+        <div class="wc"><div class="wclbl">JD Requirement</div><div class="wcv">Optimise products &amp; processes</div></div>
+        <div class="wc"><div class="wclbl">My Evidence</div><div class="wcv">MR Deployment Tracker — independently identified a manual bottleneck, built the fix, adopted team-wide</div></div>
+        <div class="wc"><div class="wclbl">JD Requirement</div><div class="wcv">SQL, Python or R proficiency</div></div>
+        <div class="wc"><div class="wclbl">My Evidence</div><div class="wcv">SQL &amp; Python — daily use at Verizon for pricing analysis and defect investigation</div></div>
+        <div class="wc"><div class="wclbl">JD Requirement</div><div class="wcv">STEM graduate, 2025–2027</div></div>
+        <div class="wc"><div class="wclbl">My Evidence</div><div class="wcv">B.Tech CSE · Graduated 2025 ✓</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="inn">
+    <h2 class="ctah"><span class="dim">Let's talk</span><br>strategy.<br><span class="dim">Let's talk</span><br>Revolut.</h2>
+    <p class="ctap">Open to Strategy &amp; Operations roles and any conversation about fintech, operations, or the road to an MBA.</p>
+    <div class="ctaa">
+      <a href="mailto:santoshignits@gmail.com" class="pw">✉ santoshignits@gmail.com</a>
+      <a href="https://linkedin.com/in/santoshi-patil" target="_blank" class="pg-btn">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fn">Santoshi Patil</span>
+  <span class="fnote">Built for Revolut · Strategy &amp; Operations</span>
+</footer>
+
+<!-- DEMO MODAL -->
+<div class="modal-overlay" id="demoModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeDemo">✕</button>
+    <p class="modal-lbl">A concept, not a pitch</p>
+    <h2 class="modal-title">What if a freeze<br>explained itself?</h2>
+    <p class="modal-intro">Account freezes with no stated reason are <strong>Revolut's most repeated public complaint</strong> — flagged by the Financial Ombudsman and now regulators. Here's what closing that gap could look like.</p>
+
+    <div class="toggle-wrap">
+      <span class="toggle-label active" id="lblCurrent">Today</span>
+      <div class="toggle-switch" id="toggleSwitch"><div class="toggle-knob"></div></div>
+      <span class="toggle-label" id="lblFixed">With reason codes</span>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●●</span></div>
+          <div class="app-header">
+            <span class="app-title-ph">Revolut</span>
+            <span class="app-dot" id="headerDot" style="background:var(--red);"></span>
+          </div>
+          <div class="screen-content" id="screenContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-wrap">
+      <span class="caption-tag" id="captionTag"></span>
+      <p class="caption-text" id="captionText"></p>
+    </div>
+
+    <div class="annotations">
+      <div class="ann">
+        <div class="ann-num">THE GAP</div>
+        <div class="ann-title">Silence reads as suspicion</div>
+        <div class="ann-body">A blank "under review" screen pushes customers to escalate to the Ombudsman — slower and more costly than communicating what triggered the check.</div>
+      </div>
+      <div class="ann">
+        <div class="ann-num">THE IDEA</div>
+        <div class="ann-title">Reason codes, not raw rules</div>
+        <div class="ann-body">Customers don't need the fraud model's internals — just a category and an honest ETA. Same instinct as root-causing a pricing defect: trace the decision back to the rule that fired.</div>
+      </div>
+      <div class="ann">
+        <div class="ann-num">WHY I'D THINK ABOUT THIS</div>
+        <div class="ann-title">I've done the unglamorous version</div>
+        <div class="ann-body">At Verizon I replaced an opaque process with real-time visibility — adopted team-wide because people could finally see <em>why</em>, not just <em>that</em>. Same shape, higher stakes.</div>
+      </div>
+    </div>
+
+    <p class="modal-disclaimer">Concept mockup only — not based on Revolut's actual systems or internal data. Built to show how I think about a documented, public problem.</p>
+  </div>
+</div>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold:.08, rootMargin:'0px 0px -30px 0px' });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+const modal = document.getElementById('demoModal');
+document.getElementById('openDemo').addEventListener('click', () => {
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!initialised) { setState(false); initialised = true; }
+});
+document.getElementById('closeDemo').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+const toggleEl = document.getElementById('toggleSwitch');
+const lblCurrent = document.getElementById('lblCurrent');
+const lblFixed = document.getElementById('lblFixed');
+const content = document.getElementById('screenContent');
+const headerDot = document.getElementById('headerDot');
+const captionTag = document.getElementById('captionTag');
+const captionText = document.getElementById('captionText');
+let initialised = false;
+
+const CURRENT = {
+  dot:'var(--red)', tagBg:'rgba(239,68,68,.15)', tagColor:'var(--red)', tag:'Today',
+  caption:'The account is frozen, the money is inaccessible, and the only option is "contact support" — with no reason and no timeline.',
+  html:`<div class="freeze-icon" style="background:rgba(239,68,68,.12);color:var(--red);">⏸</div>
+    <div class="freeze-title">Account temporarily restricted</div>
+    <div class="freeze-body">We've placed a temporary hold while we complete a review.</div>
+    <div class="status-pill" style="background:rgba(239,68,68,.12);color:var(--red);">● Under review</div>
+    <div class="reason-card"><div class="reason-row"><span class="reason-label">Reason</span><span class="reason-val">—</span></div><div class="reason-detail">No further detail available.</div></div>
+    <div class="reason-card"><div class="reason-row"><span class="reason-label">Estimated time</span><span class="reason-val">—</span></div><div class="reason-detail">We'll notify you once complete.</div></div>
+    <div class="action-btn-ph ghost">Contact support</div>`
+};
+
+const FIXED = {
+  dot:'var(--amber)', tagBg:'rgba(245,158,11,.15)', tagColor:'var(--amber)', tag:'With reason codes',
+  caption:'Same hold, same compliance process — but the customer sees what triggered it, what happens next, and roughly when.',
+  html:`<div class="freeze-icon" style="background:rgba(245,158,11,.12);color:var(--amber);">⏸</div>
+    <div class="freeze-title">Account under review</div>
+    <div class="freeze-body">A transfer matched a routine security check. Your funds are safe.</div>
+    <div class="status-pill" style="background:rgba(245,158,11,.12);color:var(--amber);">● Verifying · step 2 of 3</div>
+    <div class="reason-card"><div class="reason-row"><span class="reason-label">Triggered by</span><span class="reason-val">New payee · large amount</span></div><div class="reason-detail">Transfers to new recipients above your usual range are checked automatically.</div></div>
+    <div class="reason-card"><div class="reason-row"><span class="reason-label">Estimated time</span><span class="reason-val">Within 4 hours</span></div><div class="reason-detail">94% of checks like this clear within this window.</div></div>
+    <div class="action-btn-ph">Verify it was me</div>
+    <div class="action-btn-ph ghost">Talk to support</div>`
+};
+
+function render(state) {
+  content.classList.add('fade');
+  setTimeout(() => {
+    content.innerHTML = state.html;
+    headerDot.style.background = state.dot;
+    captionTag.style.background = state.tagBg;
+    captionTag.style.color = state.tagColor;
+    captionTag.textContent = state.tag;
+    captionText.textContent = state.caption;
+    content.classList.remove('fade');
+  }, 200);
+}
+
+let on = false;
+function setState(isOn) {
+  on = isOn;
+  toggleEl.classList.toggle('on', on);
+  lblCurrent.classList.toggle('active', !on);
+  lblFixed.classList.toggle('active', on);
+  render(on ? FIXED : CURRENT);
+}
+toggleEl.addEventListener('click', () => setState(!on));
+lblCurrent.addEventListener('click', () => setState(false));
+lblFixed.addEventListener('click', () => setState(true));
+</script>
+</body>
+</html>
